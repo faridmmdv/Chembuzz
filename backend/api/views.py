@@ -12,10 +12,10 @@ from .serializers import (
 from .models import SavedPlace, Profile, VisitedPlace, Review
 from django.db.models import Q
 @api_view(['GET'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def all_places(request):
-    """Returns all cultural places from the database."""
-    places = SavedPlace.objects.all()
+    """Returns places saved by the current user."""
+    places = SavedPlace.objects.filter(user=request.user)
     serializer = SavedPlaceSerializer(places, many=True)
     return Response(serializer.data)
 
