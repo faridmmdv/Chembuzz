@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom'; 
 import './Hero.css';
-const bgImage = 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Chemnitz_Neues_Rathaus.JPEG';
+import bgImage from '../../assets/karl.png';
 
 const Hero = () => {
   const navigate = useNavigate(); 

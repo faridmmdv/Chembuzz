@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Home, Info, ShoppingBag, Compass } from 'lucide-react';
+import logo from '../../assets/chemnitz.png';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -13,7 +14,7 @@ const Navbar = () => {
     <nav className={`navbar${isMenuOpen ? ' menu-open' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="logo-link" onClick={closeMenu}>
-          <span className="navbar-logo-img" style={{fontWeight: 800, fontSize: "1.5rem"}}>ChemBuzz</span>
+          <img src={logo} alt="ChemBuzz" className="navbar-logo-img" />
         </Link>
 
         {/* Desktop Nav */}
