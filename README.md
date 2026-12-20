@@ -96,7 +96,7 @@ Special thanks to DBW course instructors
 
 ## Data and image sources
 
-The Chemnitz and Sachsen GeoJSON files identify their source as OpenStreetMap and their licence as the Open Database Licence (ODbL). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The map uses OpenStreetMap tiles and Nominatim for address searches.
+The Chemnitz and Sachsen GeoJSON files identify their source as OpenStreetMap and their licence as the Open Database Licence (ODbL). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The map uses OpenStreetMap tiles; the distance feature can use the browser's location, if the visitor permits it.
 
 The project materials were supplied for a TU Chemnitz course. The source and public redistribution terms of the Stadtteile GeoJSON and parking CSV files still need to be confirmed with the course provider.
 
