@@ -2,8 +2,7 @@ import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom'; 
 import './Hero.css';
-
-const bgImage = "https://bilder.deutschlandfunk.de/88/5f/40/26/885f4026-446b-4018-9802-b67edf2c6deb/chemnitz-110-1920x1080.jpg";
+const bgImage = 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Chemnitz_Neues_Rathaus.JPEG';
 
 const Hero = () => {
   const navigate = useNavigate(); 
@@ -72,3 +71,4 @@ const Hero = () => {
 };
 
 export default Hero;
+

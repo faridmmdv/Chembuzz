@@ -8,23 +8,7 @@ import { FaRegBookmark, FaBookmark, FaSearch, FaAngleDown, FaAngleUp, FaMapMarke
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import restaurantIcon from '../../assets/restaurant.png';
-import museumIcon from '../../assets/museum.png';
-import artworkIcon from '../../assets/artwork.png';
-import galleryIcon from '../../assets/gallery.png';
-import hotelIcon from '../../assets/hotel.png';
-import guestHouseIcon from '../../assets/guest_house.png';
-import theatreIcon from '../../assets/theatre.png';
-
-const pngIconMap = {
-  restaurant: restaurantIcon,
-  museum: museumIcon,
-  artwork: artworkIcon,
-  gallery: galleryIcon,
-  hotel: hotelIcon,
-  guest_house: guestHouseIcon,
-  theatre: theatreIcon,
-};
+const placeIllustration = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#d9edf4"/><path d="M0 130L65 67l45 44 31-31 99 50v30H0z" fill="#80bacb"/><circle cx="177" cy="42" r="18" fill="#f3c779"/></svg>')}`;
 
 const pinColors = {
   museum: '#2196f3',
@@ -220,25 +204,7 @@ const Explore = () => {
     loadGeoData();
 
     
-    const fetchUserPlaces = async () => {
-      const token = localStorage.getItem('token');
-      if (!token) return;
-      try {
-        // Saved
-        const resSaved = await fetch('http://localhost:8000/api/my-places/', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const dataSaved = await resSaved.json();
-        setSavedPlaces(dataSaved.map(p => p.name));
-        // Visited
-        const resVisited = await fetch('http://localhost:8000/api/my-visited/', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const dataVisited = await resVisited.json();
-        setVisitedPlaces(dataVisited.map(p => p.name));
-      } catch (e) { /* Ignore error */ }
-    };
-    fetchUserPlaces();
+
   }, [cityFilter]);
   const filterData = async () => {
     let results = cityFilter === "Chemnitz" ? chemnitzFeatures : geoData;
@@ -278,30 +244,7 @@ const Explore = () => {
     setFiltered(uniqueResults);
     setSearchClicked(true);
 
-    // Fetch reviews
-    const fetchAllPlaceReviews = async () => {
-      let pr = {};
-      for (let f of uniqueResults) {
-        const props = f.properties;
-        if (!props.name) continue;
-        const url = `http://localhost:8000/api/all-reviews/?name=${encodeURIComponent(props.name)}`
-          + (props['addr:city'] ? `&city=${encodeURIComponent(props['addr:city'])}` : '')
-          + (props['addr:postcode'] ? `&postcode=${encodeURIComponent(props['addr:postcode'])}` : '');
-        try {
-          const resp = await fetch(url);
-          if (resp.ok) {
-            const data = await resp.json();
-            pr[props.name] = {
-              average: data.average || 0,
-              reviews: data.reviews || [],
-              count: data.reviews?.length || 0
-            };
-          }
-        } catch (e) {}
-      }
-      setPlaceReviews(pr);
-    };
-    fetchAllPlaceReviews();
+
 
     setTimeout(() => {
       if (uniqueResults.length && mapRef.current) {
@@ -316,29 +259,13 @@ const Explore = () => {
   // Chemnitz "from" list for Distance Filter
   const chemnitzNames = chemnitzData.map(f => f.properties.name);
 
-  // GPS or Nominatim for "My Location"
-  const fetchMyLocation = () =>
-    new Promise((resolve, reject) => {
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-          () => {
-            const user = JSON.parse(localStorage.getItem("user"));
-            if (!user) return reject("User address not found in local storage.");
-            const address = user.street + " " + user.plz;
-            fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(address))
-              .then(res => res.json())
-              .then(data => {
-                if (data.length > 0) resolve({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) });
-                else reject("No results found for your address.");
-              })
-              .catch(() => reject("An error occurred while fetching your location."));
-          }
-        );
-      } else {
-        reject("Geolocation not supported.");
-      }
-    });
+  const fetchMyLocation = () => new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject('Geolocation is not supported.');
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      () => reject('Location access was not granted.')
+    );
+  });
 
   // Distance filter logic (only Chemnitz)
   const handleDistanceSearch = async () => {
@@ -393,41 +320,8 @@ const Explore = () => {
     setDistanceLoading(false);
   };
 
-  const handleAddToRoute = async (props) => {
-    if (savedPlaces.includes(props.name)) {
-      toast.info('You have already saved this place!');
-      return;
-    }
-    if (visitedPlaces.includes(props.name)) {
-      toast.info('You have already visited this place!');
-      return;
-    }
-    const token = localStorage.getItem('token');
-    if (!token) return toast.warning('Please login to save places');
-    const payload = {
-      name: props.name,
-      tourism: props.tourism,
-      amenity: props.amenity,
-      city: props['addr:city'],
-      postcode: props['addr:postcode'],
-      street: props['addr:street'],
-      district: props.suburb || props['addr:suburb'],
-      website: props.website,
-      image: props.image,
-      phone: props.phone,
-      lat: props.geometry?.coordinates ? props.geometry.coordinates[1] : null,
-      lng: props.geometry?.coordinates ? props.geometry.coordinates[0] : null,
-    };
-    await fetch('http://localhost:8000/api/save-place/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      },
-      body: JSON.stringify(payload)
-    });
-    setSavedPlaces(prev => [...prev, props.name]);
-    toast.success('✅ Saved to favorites!');
+  const handleAddToRoute = () => {
+    toast.info('Saving places is not available in this demo.');
   };
 
   const openPopupForIndex = (i, f) => {
@@ -442,7 +336,7 @@ const Explore = () => {
   };
 
   
-  const getFallbackImage = (type) => pngIconMap[type] || pngIconMap['museum'];
+  const getFallbackImage = () => placeIllustration;
 
   
   const handleShowDetailsModal = (props) => {
@@ -575,7 +469,7 @@ const Explore = () => {
               {detailsData.name}
             </h2>
             <img
-              src={detailsData.image || getFallbackImage(detailsData.tourism || detailsData.amenity)}
+              src={getFallbackImage()}
               alt={detailsData.name}
               style={{
                 width: '144px',
@@ -691,7 +585,7 @@ const Explore = () => {
                 const f = item.f || item;
                 const props = f.properties;
                 const type = props.tourism || props.amenity;
-                const imageSrc = props.image || getFallbackImage(type);
+                const imageSrc = getFallbackImage();
 
                 let reviewsObj = placeReviews[props.name] || {};
                 let avg = reviewsObj.average;
@@ -878,13 +772,13 @@ const Explore = () => {
           >
             <TileLayer
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              attribution='&copy; OpenStreetMap contributors'
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
             />
             {filtered.map((f, i) => {
               const [lng, lat] = f.geometry.coordinates;
               const props = f.properties;
               const type = props.tourism || props.amenity;
-              const imageSrc = props.image || getFallbackImage(type);
+              const imageSrc = getFallbackImage();
 
               let reviewsObj = placeReviews[props.name] || {};
               let avg = reviewsObj.average;
@@ -974,3 +868,4 @@ const Explore = () => {
 };
 
 export default Explore;
+

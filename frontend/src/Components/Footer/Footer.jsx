@@ -20,8 +20,9 @@ const Footer = () => (
       <div className="footer-bottom">
         <div className="footer-bottom-content">
           <p className="copyright">
-            © 2025 ChemBuzz - Chemnitz European Capital of Culture. All rights reserved.
+            ChemBuzz is an independent portfolio demonstration.
           </p>
+          <p>Homepage photo: <a href="https://commons.wikimedia.org/wiki/File:Chemnitz_Neues_Rathaus.JPEG">Zairon via Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
           <p className="made-with">
             Made with <Heart size={16} className="heart-icon" /> for Chemnitz 2025
           </p>
@@ -32,3 +33,4 @@ const Footer = () => (
 );
 
 export default Footer;
+

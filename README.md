@@ -86,7 +86,7 @@ cd ../frontend
 npm run dev
 
 ## License
-MIT License – see LICENSE file.
+No licence for the project source is specified in this repository. Third-party content has its own terms.
 
 ## Author & Credits
 Farid Mammadov
@@ -94,9 +94,18 @@ Web Engineering @ TU Chemnitz
 GitHub: [FaridMammadov](https://github.com/faridmmdv)
 Special thanks to DBW course instructors
 
+## Data and image sources
+
+The Chemnitz and Sachsen GeoJSON files identify their source as OpenStreetMap and their licence as the Open Database Licence (ODbL). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The map uses OpenStreetMap tiles and Nominatim for address searches.
+
+The project materials were supplied for a TU Chemnitz course. The source and public redistribution terms of the Stadtteile GeoJSON and parking CSV files still need to be confirmed with the course provider.
+
+The frontend showcase uses photographs from Wikimedia Commons by [Zairon](https://commons.wikimedia.org/wiki/File:Chemnitz_Neues_Rathaus.JPEG) and [Lguenth1](https://commons.wikimedia.org/wiki/File:Carolastra%C3%9Fe_7.JPG), each marked [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 ## Acknowledgments
 Chemnitz 2025 official open data
 Django & React community
 Open source libraries used in this project
 
 "# uni_project_" 
+

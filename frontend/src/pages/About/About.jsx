@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
 import './About.css';
-import img0 from '../../assets/chemnitz_city.png';
-import img1 from '../../assets/chemnitz_city1.png';
-import img2 from '../../assets/chemnitz_city2.png';
-import img3 from '../../assets/chemnitz_city3.png';
+const img0 = 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Chemnitz_Neues_Rathaus.JPEG';
+const img1 = 'https://upload.wikimedia.org/wikipedia/commons/5/51/Carolastra%C3%9Fe_7.JPG';
+const img2 = img0;
+const img3 = img1;
 
 const About = () => {
   const [showNavbar, setShowNavbar] = useState(true);
@@ -83,9 +83,11 @@ const About = () => {
             </p>
           </div>
         </section>
+      <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Chemnitz_Neues_Rathaus.JPEG">Zairon</a> and <a href="https://commons.wikimedia.org/wiki/File:Carolastra%C3%9Fe_7.JPG">Lguenth1</a>, Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
       </div>
     </div>
   );
 };
 
 export default About;
+

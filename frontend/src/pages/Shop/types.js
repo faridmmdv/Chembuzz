@@ -1,10 +1,6 @@
 // src/pages/Shop/types.js
-import tshirt from '../../assets/t-shirt.jpg';
-import hoodie from '../../assets/hoodie.jpg';
-import hat from '../../assets/hat.jpg';
-import bag from '../../assets/bag.jpg';
-import polo from '../../assets/polo.jpg';
-import blank from '../../assets/blank.jpg';
+const placeholder = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320"><rect width="400" height="320" fill="#e6f3f5"/><circle cx="200" cy="140" r="65" fill="#a5d4dd"/><text x="200" y="260" text-anchor="middle" fill="#316779" font-family="sans-serif" font-size="24">Product preview</text></svg>')}`;
+const tshirt = placeholder, hoodie = placeholder, hat = placeholder, bag = placeholder, polo = placeholder, blank = placeholder;
 
 export const products = [
   {
@@ -68,3 +64,4 @@ export const products = [
     sizes: ["A5", "A4"]
   }
 ];
+

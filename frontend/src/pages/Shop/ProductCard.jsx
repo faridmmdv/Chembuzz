@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {
         />
         <div className="shop-card-comingsoon">
           <Clock size={15} style={{ marginRight: 6 }} />
-          Coming Soon
+          Demo
         </div>
       </div>
       <div className="shop-card-content">
@@ -59,7 +59,7 @@ const ProductCard = ({ product }) => {
         </div>
         <button className="shop-card-btn" disabled>
           <Clock size={18} />
-          Available Soon
+          Demo item
         </button>
       </div>
     </div>
@@ -67,3 +67,4 @@ const ProductCard = ({ product }) => {
 };
 
 export default ProductCard;
+

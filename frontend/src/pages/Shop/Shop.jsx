@@ -28,12 +28,12 @@ const Shop = () => {
       <section className="shop-hero mt-6 mb-10 mx-auto">
         <span className="shop-badge">
           <Clock size={20} style={{ marginRight: 8 }} />
-          Shop Opening Soon
+          Portfolio Demo
         </span>
         <h2 className="shop-hero-title">ChemBuzz Merchandise</h2>
         <div className="shop-hero-desc">
-          Limited-edition citywear, cozy hoodies, and iconic Chemnitz items.<br />
-          <b>All products are preview only.</b>
+          Example merchandise concepts for the ChemBuzz project.<br />
+          <b>This is a demo. No products are sold.</b>
         </div>
       </section>
 
@@ -79,3 +79,4 @@ const Shop = () => {
 };
 
 export default Shop;
+
