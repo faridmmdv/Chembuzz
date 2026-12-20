@@ -28,7 +28,7 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      <div style={{ position: 'fixed', width: '100vw', zIndex: 99, top: 0, left: 0, transition: 'transform .4s cubic-bezier(.44,0,.18,1)', transform: showNavbar ? 'translateY(0)' : 'translateY(-100%)' }}>
+      <div style={{ position: 'fixed', width: '100%', zIndex: 99, top: 0, left: 0, transition: 'transform .4s cubic-bezier(.44,0,.18,1)', transform: showNavbar ? 'translateY(0)' : 'translateY(-100%)' }}>
         <Navbar />
       </div>
       <Hero />
@@ -38,3 +38,4 @@ const Home = () => {
 };
 
 export default Home;
+
